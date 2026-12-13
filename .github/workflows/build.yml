@@ -4,12 +4,7 @@ on: [push, pull_request]
 
 jobs:
   sh-checker:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: luizm/action-sh-checker@v0.10.0
-        env:
-          SHFMT_OPTS: -i 4 -d
+    uses: justintime50/composite-actions/.github/workflows/shell-lint.yml@v1
   lint:
     runs-on: ubuntu-latest
     strategy:
