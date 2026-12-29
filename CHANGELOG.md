@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## v0.5.1 (2026-12-29)
+
+- Fixes line number colors on Emacs 27+
+- Fixes Company preview colors and misspelled Company and JDE face names
+- Fixes the installer overwriting the existing theme and reporting success when the download fails
+- Fixes the MELPA activation instructions
+
 ## v0.5.0 (2026-07-06)
 
 - Adds support for emacs v30+

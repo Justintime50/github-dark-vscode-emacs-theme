@@ -6,7 +6,7 @@
 ;; Keywords: faces
 ;; Homepage: https://github.com/justintime50/github-dark-vscode-emacs-theme
 ;; License: MIT
-;; Version: 0.5.0
+;; Version: 0.5.1
 ;; Package-Requires: ((emacs "25.1"))
 ;; Created with ThemeCreator, https://github.com/mswift42/themecreator.
 
@@ -201,12 +201,12 @@
         `(helm-bookmark-w3m ((,class (:foreground ,type))))
         `(company-echo-common ((,class (:foreground ,bg1 :background ,fg1))))
         `(company-preview ((,class (:background ,bg1 :foreground ,var))))
-        `(company-preview-common ((,class (:foreground ,bg2 :foreground ,fg3))))
+        `(company-preview-common ((,class (:background ,bg2 :foreground ,fg3))))
         `(company-preview-search ((,class (:foreground ,type :background ,bg1))))
         `(company-scrollbar-bg ((,class (:background ,bg3))))
         `(company-scrollbar-fg ((,class (:foreground ,keyword))))
         `(company-tooltip ((,class (:foreground ,fg2 :background ,bg1 :bold t))))
-        `(company-tooltop-annotation ((,class (:foreground ,const))))
+        `(company-tooltip-annotation ((,class (:foreground ,const))))
         `(company-tooltip-common ((,class ( :foreground ,fg3))))
         `(company-tooltip-common-selection ((,class (:foreground ,str))))
         `(company-tooltip-mouse ((,class (:inherit highlight))))
@@ -229,10 +229,10 @@
         `(jde-java-font-lock-private-face ((t (:foreground ,keyword))))
         `(jde-java-font-lock-constant-face ((t (:foreground ,const))))
         `(jde-java-font-lock-modifier-face ((t (:foreground ,fg2))))
-        `(jde-jave-font-lock-protected-face ((t (:foreground ,keyword))))
+        `(jde-java-font-lock-protected-face ((t (:foreground ,keyword))))
         `(jde-java-font-lock-number-face ((t (:foreground ,var)))))
-  ;; emacs >= 26.1
-  (when (>= emacs-major-version 26)
+  ;; emacs 26 only
+  (when (= emacs-major-version 26)
     (custom-theme-set-faces
      'github-dark-vscode
      `(line-number ((t (:inherit fringe))))

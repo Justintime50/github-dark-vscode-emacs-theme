@@ -5,13 +5,18 @@ THEME_FILE="github-dark-vscode-theme.el"
 
 main() {
     echo "Installing $THEME_FILE..."
-    install_theme
+    install_theme || return $?
     echo "Theme installed!"
 }
 
 install_theme() {
     mkdir -p "$THEMES_DIRECTORY"
-    curl -LJs https://raw.githubusercontent.com/Justintime50/github-dark-vscode-emacs-theme/main/"$THEME_FILE" >"$THEMES_DIRECTORY/$THEME_FILE"
+    local tmp="$THEMES_DIRECTORY/.$THEME_FILE.tmp"
+    if ! curl -fLJs https://raw.githubusercontent.com/Justintime50/github-dark-vscode-emacs-theme/main/"$THEME_FILE" >"$tmp"; then
+        rm -f "$tmp"
+        return 1
+    fi
+    mv -f "$tmp" "$THEMES_DIRECTORY/$THEME_FILE"
 }
 
 main
