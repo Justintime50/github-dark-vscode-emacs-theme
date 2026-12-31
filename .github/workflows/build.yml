@@ -5,6 +5,7 @@ on:
     branches:
       - main
   pull_request:
+  workflow_dispatch:
 jobs:
   sh-checker:
     uses: justintime50/composite-actions/.github/workflows/shell-lint.yml@v1
